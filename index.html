@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NX RIYAD EXE - PREMIUM PANEL</title>
+    <style>
+        /* প্রিমিয়াম ডিজাইন ও কালার স্কিম */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background: #000;
+            background-image: radial-gradient(circle at center, #001a1a 0%, #000 100%);
+            color: #00ffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            width: 360px;
+            background: rgba(5, 5, 5, 0.95);
+            border: 2px solid #00ffff;
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* গোল্ডেন গ্লোয়িং টাইটেল */
+        h1 { 
+            font-size: 26px; 
+            color: #ffcc00;
+            text-shadow: 0 0 15px #ffcc00; 
+            margin-bottom: 30px; 
+            letter-spacing: 2px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .status-box {
+            background: rgba(255, 204, 0, 0.05);
+            border: 1px dashed #ffcc00;
+            padding: 12px;
+            margin-bottom: 30px;
+            font-size: 13px;
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        /* প্রিমিয়াম ইনপুট ফিল্ড */
+        .input-group input {
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 18px;
+            background: #111; 
+            border: 1px solid #00ffff;
+            border-radius: 12px; 
+            color: #fff; 
+            text-align: center;
+            outline: none;
+            font-size: 14px;
+            transition: 0.4s;
+        }
+
+        .input-group input:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            background: #000;
+        }
+
+        /* গ্রেডিয়েন্ট বাটন */
+        .btn-connect {
+            width: 100%; 
+            padding: 15px; 
+            background: linear-gradient(135deg, #00ffff 0%, #008888 100%);
+            color: #000; 
+            border: none; 
+            border-radius: 12px;
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-connect:hover {
+            background: linear-gradient(135deg, #ffcc00 0%, #ff8800 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 204, 0, 0.4);
+        }
+
+        /* মড মেনু স্টাইল */
+        #mod-menu { display: none; text-align: left; max-height: 400px; overflow-y: auto; }
+        .feature-item {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 12px 5px; 
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 14px;
+            color: #eee;
+        }
+
+        .category-label {
+            color: #ffcc00;
+            font-size: 11px;
+            margin: 15px 0 5px 0;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .footer { 
+            font-size: 11px; 
+            margin-top: 30px; 
+            color: #00ffff; 
+            opacity: 0.6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <h1>NX RIYAD EXE</h1>
+        
+        <div class="status-box" id="serverInfo">
+            SYSTEM STATUS: <span style="color:#00ffff">ONLINE</span>
+        </div>
+
+        <div id="login-section">
+            <div class="input-group">
+                <input type="text" id="uName" placeholder="ENTER USERNAME">
+                <input type="text" id="uDevice" placeholder="DEVICE IDENTIFIER">
+            </div>
+            <button class="btn-connect" onclick="connectPanel()">CONNECT SYSTEM</button>
+        </div>
+
+        <div id="mod-menu">
+            <div class="category-label">AIMBOT CONTROL</div>
+            <div class="feature-item"><span>Aimbot 100%</span> <input type="checkbox"></div>
+            <div class="feature-item"><span>Auto Headshot</span> <input type="checkbox"></div>
+            
+            <div class="category-label">VISUAL & ESP</div>
+            <div class="feature-item"><span>ESP Line</span> <input type="checkbox"></div>
+            <div class="feature-item"><span>ESP Distance</span> <input type="checkbox"></div>
+            
+            <div class="category-label">PLAYER MODS</div>
+            <div class="feature-item"><span>Speed Run x10</span> <input type="checkbox"></div>
+            <div class="feature-item"><span>Fly Hack</span> <input type="checkbox"></div>
+            
+            <button class="btn-connect" style="margin-top:20px; background: #ff3333; color: white;" onclick="location.reload()">LOGOUT</button>
+        </div>
+
+        <div class="footer">POWERED BY NX RIYAD EXE</div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBAxr_3lzpW7FIroHesoKuAiWIDUznPQ-c",
+            authDomain: "reyad-root-x.firebaseapp.com",
+            databaseURL: "https://reyad-root-x-default-rtdb.firebaseio.com",
+            projectId: "reyad-root-x",
+            storageBucket: "reyad-root-x.firebasestorage.app",
+            messagingSenderId: "240349812616",
+            appId: "1:240349812616:web:496102a4b25c12f66c8c3d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // অ্যাডমিন কমান্ড হ্যান্ডলার
+        onValue(ref(db, 'ServerCommand'), (snap) => {
+            const cmd = snap.val();
+            if(cmd) document.getElementById('serverInfo').innerHTML = "ADMIN: " + cmd;
+        });
+
+        window.connectPanel = function() {
+            const name = document.getElementById('uName').value;
+            const device = document.getElementById('uDevice').value;
+            if(name && device) {
+                push(ref(db, 'ActiveUsers'), { name, device, time: new Date().toLocaleString() });
+                
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('mod-menu').style.display = 'block';
+                document.getElementById('serverInfo').innerHTML = "✅ SYSTEM INJECTED";
+            } else {
+                alert("Please enter credentials!");
+            }
+        }
+    </script>
+</body>
+</html>
